@@ -1,0 +1,380 @@
+/* ==========================================================================
+   VARIÁVEIS E TEMA — ESTILO EDITORIAL ROMANCE DARK
+   ========================================================================== */
+:root {
+    --bg-cream: #f4efe9;
+    --wine-dark: #7b0f18;
+    --wine-light: #9e1b24;
+    --white: #ffffff;
+    --text-dark: #1a1a1a;
+    --border-soft: #e6ddd4;
+    --transition-smooth: all 0.45s ease;
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   BODY — BASE EDITORIAL
+   ========================================================================== */
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 1.2s ease;
+}
+
+/* ==========================================================================
+   BARRA DE PROGRESSO
+   ========================================================================== */
+.progress-container {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 4px;
+    background: #e5ddd5;
+    z-index: 1000;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 11%;
+    background: var(--wine-dark);
+    transition: width 0.6s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: var(--wine-dark);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   CONTROLES DE NAVEGAÇÃO
+   ========================================================================== */
+.navigation-controls {
+    position: fixed;
+    bottom: 22px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    z-index: 100;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--wine-dark);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    color: var(--wine-light);
+    letter-spacing: 3px;
+}
+
+/* ==========================================================================
+   LAYOUT DO LIVRO
+   ========================================================================== */
+#book-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.chapter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.chapter.active {
+    display: flex;
+    animation: pageTurnEffect 0.8s ease forwards;
+}
+
+@keyframes pageTurnEffect {
+    from {
+        opacity: 0;
+        transform: translateX(40px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* ==========================================================================
+   CONTEÚDO PRINCIPAL (EDITORIAL)
+   ========================================================================== */
+.content {
+    background: var(--white);
+    width: 95%;
+    max-width: 900px;
+    height: 82vh;
+    padding: 55px 60px;
+    border-radius: 2px;
+    border: 1px solid var(--border-soft);
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.08),
+        inset 0 0 0 1px rgba(255,255,255,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow-y: auto;
+}
+
+/* ==========================================================================
+   LAYOUT SPLIT
+   ========================================================================== */
+.split {
+    flex-direction: row;
+    gap: 60px;
+    text-align: left;
+    align-items: center;
+}
+
+.split.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-side {
+    flex: 1.2;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.image-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   TIPOGRAFIA
+   ========================================================================== */
+.title {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--wine-dark);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #6e6e6e;
+    margin-bottom: 22px;
+}
+
+.ornament {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: var(--wine-dark);
+    opacity: 0.7;
+    margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   IMAGENS — ESTILO CAPA DE LIVRO
+   ========================================================================== */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+    border: none;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+.image-side img {
+    transform: rotate(-1deg);
+}
+
+.img-large {
+    max-height: 40vh;
+    margin: 18px 0;
+}
+
+/* ==========================================================================
+   BOTÕES — ESTILO EDITORA
+   ========================================================================== */
+.btn-main {
+    background: var(--wine-dark);
+    color: white;
+    border: none;
+    padding: 14px 38px;
+    margin-top: 28px;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-main:hover {
+    background: var(--wine-light);
+}
+
+/* ==========================================================================
+   CAPÍTULO SILÊNCIO
+   ========================================================================== */
+.silence-active body {
+    background: #0a0203 !important;
+}
+
+.silence-active .content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.emotional-quote {
+    color: #5c0a0f;
+    font-style: italic;
+    font-size: clamp(1.5rem, 4vw, 2.3rem);
+    line-height: 1.4;
+    max-width: 80%;
+    opacity: 0;
+    animation: fadeInQuote 3s forwards;
+}
+
+@keyframes fadeInQuote {
+    to { opacity: 1; }
+}
+
+/* ==========================================================================
+   COMPONENTES INTERATIVOS
+   ========================================================================== */
+.counters-grid {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    margin: 35px 0;
+}
+
+.counter-card {
+    background: #faf7f5;
+    padding: 28px;
+    border-radius: 4px;
+    flex: 1;
+    border: 1px solid var(--border-soft);
+}
+
+.val {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--wine-dark);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.mini-album {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.btn-no {
+    background: #e3e3e3;
+    border: none;
+    padding: 14px 34px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   CORAÇÕES
+   ========================================================================== */
+.heart {
+    position: fixed;
+    top: -50px;
+    z-index: 2000;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 768px) {
+    .split,
+    .split.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .content {
+        padding: 30px;
+        height: 88vh;
+    }
+
+    .title {
+        letter-spacing: 3px;
+    }
+
+    .counters-grid {
+        flex-direction: column;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-album {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .navigation-controls {
+        gap: 30px;
+    }
+}

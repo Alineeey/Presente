@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aline & Maycon | Nossa História</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-text" id="progressText">Capítulo 1 de 9</span>
+    </div>
+
+    <main id="book-container">
+        
+        <section class="chapter active">
+            <div class="content">
+                <div class="ornament">❧ ❤️ ☙</div>
+                <h1 class="title">Nossa História</h1>
+                <h2 class="subtitle">Um livro escrito com amor</h2>
+                <p class="dedication">Para o meu grande amor...</p>
+                <button class="btn-main" onclick="nextPage()">Começar a nossa história</button>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content split">
+                <div class="text-side">
+                    <span class="chapter-label">Capítulo II</span>
+                    <h3>Onde Tudo Começou</h3>
+                    <p class="meta-info">07/06/2025 | 18:00h | Croma Burguer</p>
+                    <p>"Ali, entre conversas e olhares tímidos, eu soube que você era diferente. Foi o começo do nosso "para sempre❤️."</p>
+                </div>
+                <div class="image-side">
+                    <img src="imagens/primeiroencontro.jpeg" alt="Croma Burguer" onerror="this.src='https://via.placeholder.com/400x500?text=Croma+Burguer'">
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content split reverse">
+                <div class="text-side">
+                    <span class="chapter-label">Capítulo III</span>
+                    <h3>O Primeiro Beijo</h3>
+                    <p class="meta-info">07/06/2025 | Por volta das 20h</p>
+                    <p>"O tempo parou. Naquele instante, tive a certeza de que não queria mais te soltar.🤭"</p>
+                </div>
+                <div class="image-side">
+                    <img src="imagens/primeirobeijo.jpeg" alt="Beijo" onerror="this.src='https://via.placeholder.com/400x500?text=Primeiro+Beijo'">
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content">
+                <span class="chapter-label">Capítulo IV</span>
+                <h3>O Pedido de Namoro</h3>
+                <p class="meta-info">18/10/2025 | 13:30h</p>
+                <img src="imagens/pedidonamoro.jpeg" alt="Pedido" class="img-large" onerror="this.src='https://via.placeholder.com/600x350?text=O+Pedido'">
+                <p class="emotional-text">"O dia em que o nosso "Sim" oficializou o que o meu coração já sabia."</p>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content">
+                <h3>Nosso Tempo Juntos</h3>
+                <div class="counters-grid">
+                    <div class="counter-card">
+                        <span class="val" id="timer-meeting">...</span>
+                        <small>Desde o primeiro encontro...</small>
+                    </div>
+                    <div class="counter-card">
+                        <span class="val" id="timer-dating">...</span>
+                        <small>Desde o pedido de namoro...</small>
+                    </div>
+                </div>
+                <div class="anniversary-tracker">
+                    <p>"Rumo a 1 ano de felicidade com você!"</p>
+                    <div class="progress-bg"><div id="yearFill" class="progress-fill"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter" id="chapter-silence">
+            <div class="content" id="silence-wrapper">
+                <div id="silence-init">
+                    <h3>Nossa História</h3>
+                    <p>Existem sentimentos que as notas musicais não alcançam...</p>
+                    <button class="btn-main" onclick="startSilenceExperience()">Sentimento que não precisa de música</button>
+                </div>
+                <div id="silence-msg-box" class="hidden">
+                    <h2 class="emotional-quote">"Eu não precisei de uma trilha sonora para saber que você era a pessoa certa..."</h2>
+                    <button class="btn-main fade-in-btn" onclick="nextPage()">Continuar a história →</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content">
+                <h3>Quiz do Nosso Amor</h3>
+                <div id="quiz-container">
+                    <p id="quiz-question">Carregando...</p>
+                    <div id="quiz-options" class="options-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content">
+                <h3>Está quase no fim... Gostou?</h3>
+                <div class="btn-decision-group">
+                    <button class="btn-main" onclick="finalSequence()">Sim 💗</button>
+                    <button class="btn-no" id="flee-btn">Não ❌</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <div class="content">
+                <h1 class="title">Fim?</h1>
+                <p>Não... isso é apenas o começo da nossa história.</p>
+                <div class="mini-album">
+                  <img src="imagens/momentos1.jpeg" alt="Nós 1" onerror="this.src='https://via.placeholder.com/100'">
+                    <img src="imagens/momentos2.jpeg" alt="Nós 2" onerror="this.src='https://via.placeholder.com/100'">
+                    <img src="imagens/momentos3.jpeg" alt="Nós 3" onerror="this.src='https://via.placeholder.com/100'">
+                    <img src="imagens/momentos4.jpeg" alt="Nós 4" onerror="this.src='https://via.placeholder.com/100'">
+                </div>
+                <p class="signature">Com amor, Aline ❤️</p>
+            </div>
+        </section>
+    </main>
+
+    <nav class="navigation-controls" id="main-nav">
+        <button id="prevBtn" class="nav-btn" onclick="prevPage()">← Anterior</button>
+        <button id="nextBtn" class="nav-btn" onclick="nextPage()">Próximo →</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
